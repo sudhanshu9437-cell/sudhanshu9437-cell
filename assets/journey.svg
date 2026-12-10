@@ -1,16 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0b0f1a"/>
-      <stop offset="100%" stop-color="#120a24"/>
+      <stop offset="0" stop-color="#0b0f1a"/><stop offset="1" stop-color="#120a24"/>
     </linearGradient>
     <linearGradient id="neon" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#00f5d4"/>
-      <stop offset="50%" stop-color="#9b5de5"/>
-      <stop offset="100%" stop-color="#f15bb5"/>
+      <stop offset="0" stop-color="#00f5d4"/><stop offset=".5" stop-color="#9b5de5"/><stop offset="1" stop-color="#f15bb5"/>
     </linearGradient>
-    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="4" result="b"/>
+    <linearGradient id="trunk" gradientUnits="userSpaceOnUse" x1="0" y1="82" x2="0" y2="322">
+      <stop offset="0" stop-color="#00f5d4"/><stop offset=".6" stop-color="#9b5de5"/><stop offset="1" stop-color="#f15bb5"/>
+    </linearGradient>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
       <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
   </defs>
@@ -18,65 +18,90 @@
   <style>
     .sans { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
     .mono { font-family: Consolas, Menlo, 'Courier New', monospace; }
-    .road { stroke-dasharray: 1100; stroke-dashoffset: 1100; animation: draw 4s ease forwards; }
+    .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 3.6s ease-in-out forwards .3s; }
+    .branch { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1s ease forwards; }
     @keyframes draw { to { stroke-dashoffset: 0; } }
-    .stop { opacity: 0; animation: pop 0.6s ease forwards; }
-    @keyframes pop { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2s ease-in-out infinite; }
-    @keyframes pulse { 50% { transform: scale(1.6); opacity: 0.2; } }
-    .title { fill: #e6e6f0; font-size: 14px; font-weight: 700; }
-    .sub { fill: #8b949e; font-size: 11.5px; }
-    .yr { fill: #00f5d4; font-size: 11px; }
+    .row { opacity: 0; animation: row .6s ease forwards; }
+    @keyframes row { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-out infinite; }
+    @keyframes pulse { from { transform: scale(1); opacity: .7; } to { transform: scale(2.6); opacity: 0; } }
+    .cursor { animation: blink 1s steps(1) infinite; } @keyframes blink { 50% { opacity: 0; } }
+    .hash { fill: #fee440; font-size: 13px; }
+    .msg { fill: #e6e6f0; font-size: 15px; font-weight: 600; }
+    .type { font-size: 15px; font-weight: 700; }
+    .det { fill: #8b949e; font-size: 12.5px; }
+    .tag { font-size: 11px; font-weight: 700; }
   </style>
 
-  <rect width="900" height="300" rx="18" fill="url(#bg)"/>
-  <text x="30" y="40" class="mono" font-size="13" fill="#6e7681">// my_technical_path.map()</text>
+  <rect width="900" height="430" rx="16" fill="url(#bg)"/>
+  <rect x=".5" y=".5" width="899" height="429" rx="15.5" fill="none" stroke="url(#neon)" stroke-opacity=".45"/>
 
-  <!-- the road -->
-  <path id="road" class="road" d="M60,170 C150,90 200,250 300,170 S450,90 520,170 S680,250 760,170 S830,120 850,150"
-        fill="none" stroke="url(#neon)" stroke-width="3" stroke-linecap="round"/>
+  <!-- title bar -->
+  <rect x="1" y="1" width="898" height="40" rx="15" fill="#161b22"/>
+  <rect x="1" y="26" width="898" height="15" fill="#161b22"/>
+  <circle cx="24" cy="21" r="6" fill="#ff5f56"/><circle cx="44" cy="21" r="6" fill="#ffbd2e"/><circle cx="64" cy="21" r="6" fill="#27c93f"/>
+  <text x="450" y="26" text-anchor="middle" class="mono" font-size="13" fill="#8b949e">
+    <tspan fill="#00f5d4">❯</tspan> git log --graph --reverse my-journey
+  </text>
 
-  <!-- traveller -->
-  <circle r="7" fill="#ffffff" filter="url(#glow)">
-    <animateMotion dur="8s" begin="4s" repeatCount="indefinite" rotate="auto">
-      <mpath href="#road"/>
-    </animateMotion>
-  </circle>
+  <!-- ── graph lines ── -->
+  <!-- trunk: main -->
+  <path d="M60,82 V322" fill="none" stroke="url(#trunk)" stroke-width="3" pathLength="1" class="draw"/>
+  <!-- side branch for learning web, merges back -->
+  <path d="M60,130 C60,150 100,150 100,170 C100,190 60,190 60,212" fill="none" stroke="#4cc9f0" stroke-width="2.5"
+        pathLength="1" class="branch" style="animation-delay:1.3s"/>
+  <!-- future branch (dashed) -->
+  <path d="M60,322 C60,345 100,345 100,368" fill="none" stroke="#fee440" stroke-width="2.5" stroke-dasharray="5 5" opacity="0"
+        class="row" style="animation-delay:3.9s"/>
 
-  <!-- milestones: edit text below to match your story -->
+  <!-- ── commits (edit text to match your story) ── -->
   <g class="sans">
-    <g class="stop" style="animation-delay:0.4s">
-      <circle cx="60" cy="170" r="9" fill="#00f5d4" class="pulse"/>
-      <circle cx="60" cy="170" r="7" fill="#00f5d4"/>
-      <text x="60" y="210" text-anchor="middle" class="title">Hello, World</text>
-      <text x="60" y="228" text-anchor="middle" class="sub">C · Python</text>
-      <text x="60" y="140" text-anchor="middle" class="mono yr">01</text>
+    <!-- 1 -->
+    <g class="row" style="animation-delay:.4s">
+      <circle cx="60" cy="82" r="7" fill="#0b0f1a" stroke="#00f5d4" stroke-width="3"/>
+      <text x="140" y="80"><tspan class="mono hash">a1f3c09</tspan>  <tspan class="type" fill="#00f5d4">init:</tspan> <tspan class="msg">printed my first "Hello, World!"</tspan></text>
+      <text x="216" y="99" class="det">Fell in love with logic &amp; problem solving · C · Python</text>
     </g>
-    <g class="stop" style="animation-delay:1.1s">
-      <circle cx="300" cy="170" r="9" fill="#4cc9f0" class="pulse"/>
-      <circle cx="300" cy="170" r="7" fill="#4cc9f0"/>
-      <text x="300" y="120" text-anchor="middle" class="title">Web Foundations</text>
-      <text x="300" y="138" text-anchor="middle" class="sub">HTML · CSS · JavaScript</text>
-      <text x="300" y="205" text-anchor="middle" class="mono yr">02</text>
+    <!-- 2 -->
+    <g class="row" style="animation-delay:1s">
+      <circle cx="60" cy="130" r="7" fill="#0b0f1a" stroke="#00f5d4" stroke-width="3"/>
+      <text x="140" y="128"><tspan class="mono hash">3b7e2d4</tspan>  <tspan class="type" fill="#00f5d4">feat:</tspan> <tspan class="msg">joined NIT Rourkela · B.Tech CSE</tspan> 🎓</text>
+      <text x="216" y="147" class="det">Computer science fundamentals · OOP · Operating systems · Networks</text>
+      <rect x="642" y="113" width="88" height="20" rx="10" fill="#00f5d4" fill-opacity=".12" stroke="#00f5d4" stroke-opacity=".6"/>
+      <text x="686" y="127" text-anchor="middle" class="tag" fill="#00f5d4">milestone</text>
     </g>
-    <g class="stop" style="animation-delay:1.8s">
-      <circle cx="520" cy="170" r="9" fill="#9b5de5" class="pulse"/>
-      <circle cx="520" cy="170" r="7" fill="#9b5de5"/>
-      <text x="520" y="210" text-anchor="middle" class="title">DSA &amp; Problem Solving</text>
-      <text x="520" y="228" text-anchor="middle" class="sub">Java / C++ · LeetCode</text>
-      <text x="520" y="140" text-anchor="middle" class="mono yr">03</text>
+    <!-- 3 (branch) -->
+    <g class="row" style="animation-delay:1.6s">
+      <circle cx="100" cy="171" r="6" fill="#0b0f1a" stroke="#4cc9f0" stroke-width="3"/>
+      <text x="140" y="176"><tspan class="mono hash">7c41a8e</tspan>  <tspan class="type" fill="#4cc9f0">feat(web):</tspan> <tspan class="msg">HTML · CSS · JavaScript</tspan></text>
+      <text x="216" y="195" class="det" dy="0">Built responsive pages and small projects, then merged them into main</text>
     </g>
-    <g class="stop" style="animation-delay:2.5s">
-      <circle cx="760" cy="170" r="9" fill="#f15bb5" class="pulse"/>
-      <circle cx="760" cy="170" r="7" fill="#f15bb5"/>
-      <text x="760" y="110" text-anchor="middle" class="title">Full-Stack &amp; Beyond</text>
-      <text x="760" y="128" text-anchor="middle" class="sub">React · Node · DBs · Cloud</text>
-      <text x="760" y="205" text-anchor="middle" class="mono yr">04</text>
+    <!-- 4 -->
+    <g class="row" style="animation-delay:2.3s">
+      <circle cx="60" cy="226" r="7" fill="#0b0f1a" stroke="#9b5de5" stroke-width="3"/>
+      <text x="140" y="230"><tspan class="mono hash">9d02f6b</tspan>  <tspan class="type" fill="#9b5de5">feat(dsa):</tspan> <tspan class="msg">data structures &amp; algorithms</tspan></text>
+      <text x="216" y="249" class="det">Daily problem solving · Java · competitive programming</text>
     </g>
-    <g class="stop" style="animation-delay:3.4s">
-      <text x="850" y="140" text-anchor="end" class="mono" font-size="12" fill="#fee440">next → AI/ML ✨</text>
+    <!-- 5 HEAD -->
+    <g class="row" style="animation-delay:3s">
+      <circle cx="60" cy="322" r="7" fill="#f15bb5" class="pulse"/>
+      <circle cx="60" cy="322" r="7" fill="#f15bb5" filter="url(#glow)"/>
+      <circle cx="60" cy="274" r="7" fill="#0b0f1a" stroke="#c77dff" stroke-width="3"/>
+      <text x="140" y="278"><tspan class="mono hash">e5c8b13</tspan>  <tspan class="type" fill="#c77dff">feat(dev):</tspan> <tspan class="msg">full-stack web development</tspan></text>
+      <text x="216" y="297" class="det">React · Node.js · Express · REST APIs · Git</text>
+
+      <text x="140" y="326"><tspan class="mono hash">f00dbabe</tspan>  <tspan class="type" fill="#f15bb5">wip:</tspan> <tspan class="msg">learning, building &amp; shipping every day</tspan></text>
+      <rect x="628" y="311" width="112" height="20" rx="10" fill="#f15bb5" fill-opacity=".15" stroke="#f15bb5"/>
+      <text x="684" y="325" text-anchor="middle" class="tag" fill="#f15bb5">HEAD → main</text>
+    </g>
+    <!-- 6 future -->
+    <g class="row" style="animation-delay:3.9s">
+      <circle cx="100" cy="370" r="6" fill="#0b0f1a" stroke="#fee440" stroke-width="2.5" stroke-dasharray="3 3"/>
+      <text x="140" y="375"><tspan class="mono hash" fill-opacity=".6">???????</tspan>  <tspan class="type" fill="#fee440">next:</tspan> <tspan class="msg" fill-opacity=".85">AI / ML · open source · internships</tspan> ✨</text>
+      <rect x="586" y="360" width="104" height="20" rx="10" fill="none" stroke="#fee440" stroke-dasharray="3 3"/>
+      <text x="638" y="374" text-anchor="middle" class="tag" fill="#fee440">origin/future</text>
     </g>
   </g>
 
-  <text x="450" y="280" text-anchor="middle" class="mono" font-size="11" fill="#6e7681">the journey is the destination · still loading…</text>
+  <text x="140" y="410" class="mono" font-size="13" fill="#00f5d4" opacity="0" style="animation:row .5s forwards 4.4s">❯ <tspan class="cursor" fill="#e6e6f0">█</tspan></text>
 </svg>

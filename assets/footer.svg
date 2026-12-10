@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="130" viewBox="0 0 900 130">
+  <defs>
+    <linearGradient id="neon" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00f5d4"/><stop offset=".5" stop-color="#9b5de5"/><stop offset="1" stop-color="#f15bb5"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .w1 { animation: slide 9s linear infinite; }
+    .w2 { animation: slide 14s linear infinite reverse; }
+    @keyframes slide { to { transform: translateX(-900px); } }
+    .t { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #fff; letter-spacing: 1px; }
+  </style>
+  <!-- each wave is 1800px wide (two identical periods) so the loop is seamless -->
+  <g class="w2" opacity=".45">
+    <path fill="url(#neon)" d="M0,70 C150,40 300,100 450,70 S750,40 900,70 S1200,100 1350,70 S1650,40 1800,70 V130 H0 Z"/>
+  </g>
+  <g class="w1" opacity=".9">
+    <path fill="url(#neon)" d="M0,85 C150,110 300,60 450,85 S750,110 900,85 S1200,60 1350,85 S1650,110 1800,85 V130 H0 Z"/>
+  </g>
+  <text x="450" y="116" text-anchor="middle" class="t">Thanks for visiting ✦ Keep building</text>
+</svg>
