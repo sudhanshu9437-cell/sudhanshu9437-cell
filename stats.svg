@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="230" viewBox="0 0 420 230">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b0f1a"/><stop offset="1" stop-color="#120a24"/></linearGradient>
+  <linearGradient id="neon" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00f5d4"/><stop offset=".5" stop-color="#9b5de5"/><stop offset="1" stop-color="#f15bb5"/></linearGradient>
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  
+</defs>
+<style>
+  .sans { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; } .mono { font-family: Consolas, Menlo, 'Courier New', monospace; }
+  .in { opacity: 0; animation: in .6s ease forwards; }
+  @keyframes in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .ring { animation: ring 1.6s ease forwards .3s; } @keyframes ring { to { stroke-dashoffset: var(--end); } }
+  .flame { transform-box: fill-box; transform-origin: center bottom; animation: flick 1.2s ease-in-out infinite; }
+  @keyframes flick { 50% { transform: scale(1.15) rotate(-4deg); } }
+</style>
+<rect width="420" height="230" rx="16" fill="url(#bg)"/>
+<rect x=".5" y=".5" width="419" height="229" rx="15.5" fill="none" stroke="url(#neon)" stroke-opacity=".45"/>
+<text x="24" y="38" class="sans in" font-size="17" font-weight="700" fill="#e6e6f0">⚡ GitHub Stats</text>
+<g class="in" style="animation-delay:0.15s"><circle cx="30" cy="69" r="4" fill="#00f5d4" filter="url(#glow)"/><text x="44" y="74" class="sans" font-size="13.5" fill="#8b949e">Contributions (1y)</text><text x="236" y="74" class="mono" font-size="14" font-weight="700" fill="#e6e6f0" text-anchor="end">310</text></g>
+<g class="in" style="animation-delay:0.27s"><circle cx="30" cy="95" r="4" fill="#9b5de5" filter="url(#glow)"/><text x="44" y="100" class="sans" font-size="13.5" fill="#8b949e">Commits (1y)</text><text x="236" y="100" class="mono" font-size="14" font-weight="700" fill="#e6e6f0" text-anchor="end">282</text></g>
+<g class="in" style="animation-delay:0.39s"><circle cx="30" cy="121" r="4" fill="#f15bb5" filter="url(#glow)"/><text x="44" y="126" class="sans" font-size="13.5" fill="#8b949e">Pull requests</text><text x="236" y="126" class="mono" font-size="14" font-weight="700" fill="#e6e6f0" text-anchor="end">6</text></g>
+<g class="in" style="animation-delay:0.51s"><circle cx="30" cy="147" r="4" fill="#fee440" filter="url(#glow)"/><text x="44" y="152" class="sans" font-size="13.5" fill="#8b949e">Issues</text><text x="236" y="152" class="mono" font-size="14" font-weight="700" fill="#e6e6f0" text-anchor="end">0</text></g>
+<g class="in" style="animation-delay:0.63s"><circle cx="30" cy="173" r="4" fill="#00f5d4" filter="url(#glow)"/><text x="44" y="178" class="sans" font-size="13.5" fill="#8b949e">Public repos</text><text x="236" y="178" class="mono" font-size="14" font-weight="700" fill="#e6e6f0" text-anchor="end">15</text></g>
+<g class="in" style="animation-delay:0.75s"><circle cx="30" cy="199" r="4" fill="#9b5de5" filter="url(#glow)"/><text x="44" y="204" class="sans" font-size="13.5" fill="#8b949e">Stars earned</text><text x="236" y="204" class="mono" font-size="14" font-weight="700" fill="#e6e6f0" text-anchor="end">3</text></g>
+
+<circle cx="335" cy="118" r="52" fill="none" stroke="#30363d" stroke-width="8"/>
+<circle cx="335" cy="118" r="52" fill="none" stroke="url(#neon)" stroke-width="8" stroke-linecap="round"
+  stroke-dasharray="326.7" stroke-dashoffset="326.7" transform="rotate(-90 335 118)" class="ring"
+  style="--end:0.0"/>
+<text x="335" y="104" text-anchor="middle" font-size="18" class="flame">🔥</text>
+<text x="335" y="132" text-anchor="middle" class="mono in" font-size="24" font-weight="700" fill="#e6e6f0" style="animation-delay:.6s">13</text>
+<text x="335" y="150" text-anchor="middle" class="sans" font-size="11" fill="#8b949e">day streak</text>
+<text x="335" y="200" text-anchor="middle" class="sans in" font-size="12" fill="#8b949e" style="animation-delay:1s">best: <tspan fill="#f15bb5" font-weight="700">13 days</tspan></text>
+</svg>
